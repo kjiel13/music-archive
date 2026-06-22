@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Aggiungi Brano</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Kjiel's Music Archive</h1>
+        <a href="{{ url_for('admin') }}">← Admin</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+    <main>
+        <section>
+            <h3>— Aggiungi Brano —</h3>
+            {% if messaggio %}
+                <p>{{ messaggio }}</p>
+            {% endif %}
+            <form method="POST">
+                <div class="field">
+                    <label for="titolo">Titolo brano</label>
+                    <input type="text" id="titolo" name="titolo" required>
+                </div>
+                <div class="field">
+                    <label for="album_id">Album</label>
+                    <select id="album_id" name="album_id">
+                        {% for album in albums %}
+                            <option value="{{ album[0] }}">{{ album[1] }} ({{ album[2] }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit">Aggiungi</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

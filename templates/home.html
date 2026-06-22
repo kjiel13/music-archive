@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Kjiel's Music Archive</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    {% if session["utente"] == "Kjiel" %}
+        <a href="{{ url_for('admin') }}">Admin</a>
+    {% endif %}
+    </header>
+
+    <main>
+        <h2>Hi, {{ session["utente"] }}!</h2>
+
+        <section>
+            <h3>— Prossimi Live —</h3>
+            {% if live %}
+                <ul>
+                {% for l in live %}
+                    <li>
+                        {{ l[1] }} — {{ l[2] }}
+                        {% if l[3] %} @ {{ l[3] }}{% endif %}
+                        {% if l[4] %} | {{ l[4] }}{% endif %}
+                        {% if l[5] %} <span>| {{ l[5] }}</span>{% endif %}
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>Nessun live in programma.</p>
+            {% endif %}
+        </section>
+
+        <section>
+            <h3>— Band Attuali —</h3>
+            {% if attuali %}
+                <ul>
+                {% for band in attuali %}
+                    <li>
+                        <a href="{{ url_for('band', band_id=band[0]) }}">{{ band[1] }}</a>
+                        <span>{{ band[2] }}</span>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>Nessuna band presente.</p>
+            {% endif %}
+        </section>
+
+        <section>
+            <h3>— Band Passate —</h3>
+            {% if passate %}
+                <ul>
+                {% for band in passate %}
+                    <li>
+                        <a href="{{ url_for('band', band_id=band[0]) }}">{{ band[1] }}</a>
+                        <span>{{ band[2] }}</span>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>Nessuna band presente.</p>
+            {% endif %}
+        </section>
+
+        <section>
+            <h3>— Collaborazioni —</h3>
+            {% if collaborazioni %}
+                <ul>
+                {% for band in collaborazioni %}
+                    <li>
+                        <a href="{{ url_for('band', band_id=band[0]) }}">{{ band[1] }}</a>
+                        <span>{{ band[2] }}</span>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>Nessuna band presente.</p>
+            {% endif %}
+        </section>
+
+    </main>
+
+</body>
+</html>

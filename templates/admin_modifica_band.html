@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifica Band</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Kjiel's Music Archive</h1>
+        <a href="{{ url_for('admin') }}">← Admin</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+    <main>
+        <section>
+            <h3>— Modifica Band —</h3>
+            <form method="POST">
+                <div class="field">
+                    <label for="nome">Nome band</label>
+                    <input type="text" id="nome" name="nome" value="{{ band[1] }}" required>
+                </div>
+                <div class="field">
+                    <label for="genere">Genere</label>
+                    <input type="text" id="genere" name="genere" value="{{ band[2] }}">
+                </div>
+                <div class="field">
+                    <label for="anno_inizio">Anno inizio</label>
+                    <input type="number" id="anno_inizio" name="anno_inizio" value="{{ band[3] }}">
+                </div>
+                <div class="field">
+                    <label for="ruolo">Ruolo</label>
+                    <input type="text" id="ruolo" name="ruolo" value="{{ band[4] }}">
+                </div>
+                <div class="field">
+                    <label for="categoria_id">Categoria</label>
+                    <select id="categoria_id" name="categoria_id">
+                        <option value="1" {% if band[5] == 1 %}selected{% endif %}>Band attuali</option>
+                        <option value="2" {% if band[5] == 2 %}selected{% endif %}>Band passate</option>
+                        <option value="3" {% if band[5] == 3 %}selected{% endif %}>Collaborazioni</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="immagine_sfondo">Immagine sfondo (es. angoranimi.jpg)</label>
+                    <input type="text" id="immagine_sfondo" name="immagine_sfondo" value="{{ band[6] or '' }}">
+                </div>
+                <button type="submit">Salva modifiche</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

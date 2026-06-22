@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">  
+</head>
+<body>
+    <div class="login-page">
+        <div>
+            <div class="drip-container">
+                <div class="site-title">Kjiel's Music Archive</div>
+                <div class="drip" style="left:8%; height:20px;"></div>
+                <div class="drip" style="left:20%; height:13px;"></div>
+                <div class="drip" style="left:35%; height:26px;"></div>
+                <div class="drip" style="left:50%; height:15px;"></div>
+                <div class="drip" style="left:62%; height:18px;"></div>
+            </div>
+            <div class="site-subtitle">
+                Welcome to the deepest part of my soul<br>
+                enjoy your journey through my emotions...
+            </div>
+        </div>
+
+        <div class="login-box">
+            <h2>Accedi</h2>
+            {% if errore %}
+                <p class="errore">{{ errore }}</p>
+            {% endif %}
+            <form method="POST">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit">Entra</button>
+            </form>
+            <p class="register-link">Non hai un account? <a href="{{ url_for('registrazione') }}">Registrati</a></p>
+        </div>
+    </div>
+</body>
+</html>

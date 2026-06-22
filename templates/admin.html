@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #999;
+        }
+        .admin-table th {
+            text-align: left;
+            padding: 8px 12px;
+            border-bottom: 1px solid #2a0a0a;
+            color: #666;
+            font-weight: normal;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+        .admin-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .admin-table tr:hover td { color: #ccc; }
+        .btn-modifica { color: #666; font-size: 11px; letter-spacing: 1px; margin-right: 8px; }
+        .btn-elimina { color: #5a1a1a; font-size: 11px; letter-spacing: 1px; }
+        .btn-modifica:hover { color: #aaa; }
+        .btn-elimina:hover { color: #cc4444; }
+        .aggiungi-link {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #554444;
+            border: 1px solid #2a0a0a;
+            padding: 6px 14px;
+        }
+        .aggiungi-link:hover { color: #aa6666; border-color: #4a0000; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kjiel's Music Archive</h1>
+        <a href="{{ url_for('home') }}">← Home</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+    <main>
+        <h2>Area Admin</h2>
+
+        <!-- BAND -->
+        <section>
+            <h3>— Band —</h3>
+            <table class="admin-table">
+                <tr>
+                    <th>Nome</th>
+                    <th>Genere</th>
+                    <th>Categoria</th>
+                    <th></th>
+                </tr>
+                {% for band in bands %}
+                <tr>
+                    <td>{{ band[1] }}</td>
+                    <td>{{ band[2] }}</td>
+                    <td>
+                        {% if band[5] == 1 %}Band attuali
+                        {% elif band[5] == 2 %}Band passate
+                        {% else %}Collaborazioni{% endif %}
+                    </td>
+                    <td>
+                        <a class="btn-modifica" href="{{ url_for('admin_modifica_band', band_id=band[0]) }}">modifica</a>
+                        <a class="btn-elimina" href="{{ url_for('admin_elimina_band', band_id=band[0]) }}" onclick="return confirm('Eliminare {{ band[1] }}?')">elimina</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            <a class="aggiungi-link" href="{{ url_for('admin_aggiungi_band') }}">+ Aggiungi band</a>
+        </section>
+
+        <!-- ALBUM -->
+        <section>
+            <h3>— Album —</h3>
+            <table class="admin-table">
+                <tr>
+                    <th>Titolo</th>
+                    <th>Anno</th>
+                    <th>Bandcamp</th>
+                    <th></th>
+                </tr>
+                {% for album in albums %}
+                <tr>
+                    <td>{{ album[1] }}</td>
+                    <td>{{ album[2] }}</td>
+                    <td>{% if album[5] %}✓{% else %}—{% endif %}</td>
+                    <td>
+                        <a class="btn-modifica" href="{{ url_for('admin_modifica_album', album_id=album[0]) }}">modifica</a>
+                        <a class="btn-elimina" href="{{ url_for('admin_elimina_album', album_id=album[0]) }}" onclick="return confirm('Eliminare {{ album[1] }}?')">elimina</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            <a class="aggiungi-link" href="{{ url_for('admin_aggiungi_album') }}">+ Aggiungi album</a>
+        </section>
+
+        <!-- FOTO -->
+        <section>
+            <h3>— Foto —</h3>
+            {% if foto %}
+            <table class="admin-table">
+                <tr>
+                    <th>Band</th>
+                    <th>File</th>
+                    <th>Didascalia</th>
+                    <th></th>
+                </tr>
+                {% for f in foto %}
+                <tr>
+                    <td>{{ f[1] }}</td>
+                    <td>{{ f[2] }}</td>
+                    <td>{{ f[3] or '—' }}</td>
+                    <td>
+                        <a class="btn-elimina" href="{{ url_for('admin_elimina_foto', foto_id=f[0]) }}" onclick="return confirm('Eliminare questa foto?')">elimina</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+                <p>Nessuna foto.</p>
+            {% endif %}
+            <a class="aggiungi-link" href="{{ url_for('admin_aggiungi_foto') }}">+ Aggiungi foto</a>
+        </section>
+
+        <!-- VIDEO -->
+        <section>
+            <h3>— Video —</h3>
+            {% if video %}
+            <table class="admin-table">
+                <tr>
+                    <th>Band</th>
+                    <th>Titolo</th>
+                    <th>URL</th>
+                    <th></th>
+                </tr>
+                {% for v in video %}
+                <tr>
+                    <td>{{ v[1] }}</td>
+                    <td>{{ v[3] or '—' }}</td>
+                    <td>{{ v[2][:40] }}...</td>
+                    <td>
+                        <a class="btn-elimina" href="{{ url_for('admin_elimina_video', video_id=v[0]) }}" onclick="return confirm('Eliminare {{ v[3] }}?')">elimina</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+                <p>Nessun video.</p>
+            {% endif %}
+            <a class="aggiungi-link" href="{{ url_for('admin_aggiungi_video') }}">+ Aggiungi video</a>
+        </section>
+
+        <!-- LIVE -->
+        <section>
+            <h3>— Live —</h3>
+            {% if live %}
+            <table class="admin-table">
+                <tr>
+                    <th>Data</th>
+                    <th>Città</th>
+                    <th>Venue</th>
+                    <th>Band</th>
+                    <th>Note</th>
+                    <th></th>
+                </tr>
+                {% for l in live %}
+                <tr>
+                    <td>{{ l[1] }}</td>
+                    <td>{{ l[2] }}</td>
+                    <td>{{ l[3] or '—' }}</td>
+                    <td>{{ l[4] or '—' }}</td>
+                    <td>{{ l[5] or '—' }}</td>
+                    <td>
+                        <a class="btn-elimina" href="{{ url_for('admin_elimina_live', live_id=l[0]) }}" onclick="return confirm('Eliminare questo live?')">elimina</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+                <p>Nessun live.</p>
+            {% endif %}
+            <a class="aggiungi-link" href="{{ url_for('admin_aggiungi_live') }}">+ Aggiungi live</a>
+        </section>
+
+    </main>
+</body>
+</html>

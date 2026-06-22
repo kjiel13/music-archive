@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Metal+Mania&family=Courier+Prime&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Metal+Mania&family=Courier+Prime&family=Playfair+Display:ital@1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Metal+Mania&family=Courier+Prime&family=Ruthie&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: #c9c9c9;
+    font-family: "Courier Prime", "Courier New", monospace;
+    background-image: url("/static/img/sfondo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: -1;
+}
+
+/* PAGINA LOGIN */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 36px 36px;
+}
+
+.drip-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.drip {
+    position: absolute;
+    bottom: -18px;
+    width: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(180deg, #8b0000, #3a0000);
+    opacity: 0.85;
+}
+
+.site-title {
+    font-family: "Metal Mania", cursive;
+    font-size: 70px;
+    letter-spacing: 5px;
+    text-align: left;
+    white-space: nowrap;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    background: linear-gradient(180deg, #d0d0d0 0%, #8a0000 55%, #3a0000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-text-stroke: 1px rgba(115, 3, 3, 0.61);
+    filter:
+        drop-shadow(0 0 12px rgba(160, 0, 0, 0.9))
+        drop-shadow(0 0 30px rgba(100, 0, 0, 0.6))
+        drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.9));
+}
+
+.site-subtitle {
+    font-family: "Ruthie", serif;
+    font-style: italic;
+    font-size: 35px;
+    letter-spacing: 1px;
+    text-align: left;
+    margin-top: 30px;
+    line-height: 2;
+    color: #ffffff;
+    text-shadow:
+        0 0 4px rgba(200, 0, 0, 1),
+        0 0 10px rgba(180, 0, 0, 1),
+        0 0 20px rgba(150, 0, 0, 1),
+        0 0 40px rgba(120, 0, 0, 0.9),
+        0 0 70px rgba(90, 0, 0, 0.8),
+        2px 2px 3px rgba(0, 0, 0, 1);
+}
+
+/* FORM LOGIN */
+.login-box {
+    max-width: 300px;
+    margin-top: 40px;
+    background: rgba(6, 4, 4, 0.88);
+    border: 1px solid #2a0a0a;
+    border-radius: 4px;
+    padding: 26px 28px;
+}
+
+.login-box h2 {
+    font-family: "Metal Mania", cursive;
+    font-size: 20px;
+    color: #c05050;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    font-weight: normal;
+}
+
+.field {
+    margin-top: 12px;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 8px 10px;
+    background: #0d0404;
+    border: 1px solid #2e0a0a;
+    color: #aaa;
+    font-family: "Courier Prime", monospace;
+    font-size: 13px;
+    border-radius: 2px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+input:focus {
+    border-color: #4a0000;
+}
+
+button[type="submit"] {
+    margin-top: 18px;
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid #4a0000;
+    color: #884444;
+    font-family: "Courier Prime", monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+button[type="submit"]:hover {
+    border-color: #8a0000;
+    color: #cc5555;
+}
+
+.register-link {
+    margin-top: 14px;
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 1px;
+    font-style: italic;
+}
+
+.register-link a {
+    color: #994444;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-link a:hover {
+    color: #cc5555;
+}
+
+.errore {
+    color: #8b2020;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 8px;
+}
+
+/* HEADER (home e altre pagine) */
+header {
+    padding: 20px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+header h1 {
+    font-family: "Metal Mania", cursive;
+    font-size: 28px;
+    letter-spacing: 3px;
+    background: linear-gradient(180deg, #d0d0d0 0%, #8a0000 55%, #3a0000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 12px rgba(160, 0, 0, 0.9))
+            drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.9));
+}
+
+h2 {
+    color: #aaa;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+h3 {
+    color: #888;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+a {
+    color: #666;
+    text-decoration: none;
+    margin: 0 10px;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+a:hover { color: #bbb; }
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+section {
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(5, 5, 5, 0.8);
+    border: 1px solid #1a1a1a;
+    border-radius: 4px;
+}
+
+ul { list-style: none; margin-top: 15px; }
+
+li {
+    padding: 12px;
+    border-bottom: 1px solid #1a1a1a;
+    color: #999;
+    letter-spacing: 1px;
+}
+
+li:hover { color: #ccc; }
+
+p { color: #555; font-size: 13px; }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Aggiungi Live</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Kjiel's Music Archive</h1>
+        <a href="{{ url_for('admin') }}">← Admin</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+    <main>
+        <section>
+            <h3>— Aggiungi Live —</h3>
+            {% if messaggio %}
+                <p>{{ messaggio }}</p>
+            {% endif %}
+            <form method="POST">
+                <div class="field">
+                    <label for="data">Data</label>
+                    <input type="date" id="data" name="data" required>
+                </div>
+                <div class="field">
+                    <label for="citta">Città</label>
+                    <input type="text" id="citta" name="citta" required>
+                </div>
+                <div class="field">
+                    <label for="venue">Venue</label>
+                    <input type="text" id="venue" name="venue">
+                </div>
+                <div class="field">
+                    <label for="band">Band</label>
+                    <input type="text" id="band" name="band">
+                </div>
+                <div class="field">
+                    <label for="note">Note</label>
+                    <input type="text" id="note" name="note">
+                </div>
+                <button type="submit">Aggiungi</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

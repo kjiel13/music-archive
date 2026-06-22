@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifica Album</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Kjiel's Music Archive</h1>
+        <a href="{{ url_for('admin') }}">← Admin</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+    <main>
+        <section>
+            <h3>— Modifica Album —</h3>
+            <form method="POST">
+                <div class="field">
+                    <label for="nome_album">Titolo album</label>
+                    <input type="text" id="nome_album" name="nome_album" value="{{ album[1] }}" required>
+                </div>
+                <div class="field">
+                    <label for="anno">Anno</label>
+                    <input type="number" id="anno" name="anno" value="{{ album[2] }}">
+                </div>
+                <div class="field">
+                    <label for="note">Note</label>
+                    <input type="text" id="note" name="note" value="{{ album[4] }}">
+                </div>
+                <div class="field">
+                    <label for="embed_bandcamp">Embed Bandcamp</label>
+                    <textarea id="embed_bandcamp" name="embed_bandcamp" rows="4" style="width:100%; background:#0d0404; border:1px solid #2e0a0a; color:#aaa; font-family:'Courier Prime',monospace; font-size:13px; padding:8px; box-sizing:border-box;">{{ album[5] or '' }}</textarea>
+                </div>
+                <button type="submit">Salva modifiche</button>
+            </form>
+        </section>
+
+        <section>
+            <h3>— Brani —</h3>
+            {% if brani %}
+                <ul>
+                {% for brano in brani %}
+                    <li>
+                        {{ brano[2] }}
+                        <a href="{{ url_for('admin_aggiungi_testo', brano_id=brano[0]) }}">Testo</a>
+                        <a href="{{ url_for('admin_elimina_brano', brano_id=brano[0]) }}">Elimina</a>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>Nessun brano aggiunto.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

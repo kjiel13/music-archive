@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Aggiungi Video</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Kjiel's Music Archive</h1>
+        <a href="{{ url_for('admin') }}">← Admin</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+    <main>
+        <section>
+            <h3>— Aggiungi Video —</h3>
+            {% if messaggio %}
+                <p>{{ messaggio }}</p>
+            {% endif %}
+            <form method="POST">
+                <div class="field">
+                    <label for="band_id">Band</label>
+                    <select id="band_id" name="band_id">
+                        {% for band in bands %}
+                            <option value="{{ band[0] }}">{{ band[1] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="url_youtube">URL YouTube</label>
+                    <input type="text" id="url_youtube" name="url_youtube" required>
+                </div>
+                <div class="field">
+                    <label for="titolo">Titolo video</label>
+                    <input type="text" id="titolo" name="titolo">
+                </div>
+                <button type="submit">Aggiungi</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

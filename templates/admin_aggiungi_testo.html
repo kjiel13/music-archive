@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Aggiungi Testo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Kjiel's Music Archive</h1>
+        <a href="{{ url_for('admin') }}">← Admin</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+    <main>
+        <section>
+            <h3>— Testo Brano —</h3>
+            {% if messaggio %}
+                <p>{{ messaggio }}</p>
+            {% endif %}
+            <form method="POST">
+                <div class="field">
+                    <label for="contenuto">Testo</label>
+                    <textarea id="contenuto" name="contenuto" rows="20" style="width:100%; background:#0d0404; border:1px solid #2e0a0a; color:#aaa; font-family:'Courier Prime',monospace; font-size:13px; padding:8px; box-sizing:border-box;">{{ testo[2] if testo else '' }}</textarea>
+                </div>
+                <button type="submit">Salva</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
